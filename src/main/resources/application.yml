@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: project-management-system
+  datasource:
+    url: jdbc:postgresql://localhost:5432/project_management
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/project-realm
+          jwk-set-uri: http://localhost:8081/realms/project-realm/protocol/openid-connect/certs
+
+server:
+  port: 8080
